@@ -1,17 +1,2 @@
 /* STEVOX Consulting Inc. All rights reserved. */
-import {esc} from './ui.js';
-import {fingerprint} from './generator.js';
-export {esc};
-export const rngList=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-export const seal=s=>({...s,fingerprint:fingerprint(s)});
-export const btn=(_5,_6,_7='',_8={})=>`<button type="button" class="${_8.cls||''}" data-do="${esc(_6)}" data-v="${esc(_7)}" ${_8.disabled?'disabled':''} ${_8.pressed===undefined?'':`aria-pressed="${!!_8.pressed}"`}>${esc(_5)}</button>`;
-export const note=s=>`<div class="game-note" role="status">${esc(s||'')}</div>`;
-export const svg=(_a,_b='0 0 600 220',_c='Game board')=>`<svg class="game-svg" viewBox="${_b}" role="group" aria-label="${esc(_c)}">${_a}</svg>`;
-export const hit=(_d,_e,v,_g,_h='')=>`<g class="svg-hit ${_h}" role="button" tabindex="0" data-do="${esc(_e)}" data-v="${esc(v)}" aria-label="${esc(_g)}">${_d}</g>`;
-export const rect=(x,y,w,h,_m='',rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${_m}"/>`;
-export const text=(x,y,t,_r='',_s='start')=>`<text x="${x}" y="${y}" class="${_r}" text-anchor="${_s}">${esc(t)}</text>`;
-export const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-export const sum=a=>a.reduce((a,b)=>a+b,0);
-export const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-export const money=n=>'$'+Math.round(n).toLocaleString('en-US');
-export const signed=n=>(n>=0?'+':'−')+Math.abs(n).toLocaleString('en-US');
+import{esc as t}from"./ui.js";import{fingerprint as e}from"./generator.js";export{t as esc};export const rngList=(t,e)=>Array.from({length:t},(t,o)=>e(o));export const seal=t=>({...t,fingerprint:e(t)});export const btn=(e,o,s="",r={})=>`<button type="button" class="${r.cls||""}" data-do="${t(o)}" data-v="${t(s)}" ${r.disabled?"disabled":""} ${void 0===r.pressed?"":`aria-pressed="${!!r.pressed}"`}>${t(e)}</button>`;export const note=e=>`<div class="game-note" role="status">${t(e||"")}</div>`;export const svg=(e,o="0 0 600 220",s="Game board")=>`<svg class="game-svg" viewBox="${o}" role="group" aria-label="${t(s)}">${e}</svg>`;export const hit=(e,o,s,r,a="")=>`<g class="svg-hit ${a}" role="button" tabindex="0" data-do="${t(o)}" data-v="${t(s)}" aria-label="${t(r)}">${e}</g>`;export const rect=(t,e,o,s,r="",a=3)=>`<rect x="${t}" y="${e}" width="${o}" height="${s}" rx="${a}" class="${r}"/>`;export const text=(e,o,s,r="",a="start")=>`<text x="${e}" y="${o}" class="${r}" text-anchor="${a}">${t(s)}</text>`;export const clamp=(t,e=0,o=1)=>Math.max(e,Math.min(o,t));export const sum=t=>t.reduce((t,e)=>t+e,0);export const same=(t,e)=>JSON.stringify(t)===JSON.stringify(e);export const money=t=>"$"+Math.round(t).toLocaleString("en-US");export const signed=t=>(t>=0?"+":"−")+Math.abs(t).toLocaleString("en-US");

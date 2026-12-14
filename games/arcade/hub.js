@@ -1,28 +1,2 @@
 /* STEVOX Consulting Inc. All rights reserved. */
-import {profile} from './engine/profile.js';
-import {radarSVG,profileHTML} from './engine/ui.js';
-import {ALL_GAMES} from './engine/catalog.js';
-import {TIERS} from './engine/difficulty.js';
-function _0(){
-const p=profile();
-document.querySelector('#soa-profile').innerHTML=profileHTML(p)+radarSVG(p.radar);
-for(const n of document.querySelectorAll('[data-record]')){
-const g=p.games[n.dataset.record];
-n.textContent=g&&g.runs>0?`${'★'.repeat(g.stars)}${'☆'.repeat(3-g.stars)} · Best ${g.best.toLocaleString()} · ${g.tier<0?'New player':TIERS[g.tier]?.name||'Principal'}`:'Not played yet';
-}
-const d=ALL_GAMES[Math.floor(Date.now()/86400000)%ALL_GAMES.length];
-const _5=document.querySelector('#soa-daily');
-_5.href=d.id+'/?daily=1';
-_5.querySelector('div > span').textContent=`${d.name} · 3 rounds`;
-}
-_0();
-window.addEventListener('pageshow',_0);
-const _6=[...document.querySelectorAll('[data-filter]')];
-const _7=[...document.querySelectorAll('.soa-game')];
-for(const b of _6)b.addEventListener('click',()=>{
-const _9=b.dataset.filter;
-for(const _a of _6)_a.setAttribute('aria-pressed',String(_a===b));
-let _b=0;
-for(const _c of _7){_c.hidden=_9!=='all'&&_c.dataset.service!==_9;if(!_c.hidden)_b++;}
-document.querySelector('#soa-count').textContent=`${_b} game${_b===1?'':'s'}`;
-});
+import{profile as e}from"./engine/profile.js";import{radarSVG as t,profileHTML as o}from"./engine/ui.js";import{ALL_GAMES as r}from"./engine/catalog.js";import{TIERS as n}from"./engine/difficulty.js";function a(){const a=e();document.querySelector("#soa-profile").innerHTML=o(a)+t(a.radar);for(const e of document.querySelectorAll("[data-record]")){const t=a.games[e.dataset.record];e.textContent=t&&t.runs>0?`${"★".repeat(t.stars)}${"☆".repeat(3-t.stars)} · Best ${t.best.toLocaleString()} · ${t.tier<0?"New player":n[t.tier]?.name||"Principal"}`:"Not played yet"}const s=r[Math.floor(Date.now()/864e5)%r.length],i=document.querySelector("#soa-daily");i.href=s.id+"/?daily=1",i.querySelector("div > span").textContent=`${s.name} · 3 rounds`}a(),window.addEventListener("pageshow",a);const s=[...document.querySelectorAll("[data-filter]")],i=[...document.querySelectorAll(".soa-game")];for(const e of s)e.addEventListener("click",()=>{const t=e.dataset.filter;for(const t of s)t.setAttribute("aria-pressed",String(t===e));let o=0;for(const e of i)e.hidden="all"!==t&&e.dataset.service!==t,e.hidden||o++;document.querySelector("#soa-count").textContent=`${o} game${1===o?"":"s"}`});
